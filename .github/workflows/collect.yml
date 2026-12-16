@@ -1,5 +1,5 @@
 name: collect
-# Hyperliquid BTC 실제 청산 지도 — 30분마다 (공개 저장소라 Actions 분 한도 없음)
+# Hyperliquid BTC 실제 청산 지도 — 30분마다. GitHub 예약 실행은 자주 건너뛰어서 차트 알람 Worker(AS-1.9)가 :11·:41 UTC에 workflow_dispatch로 깨움. 예약은 예비.
 on:
   schedule:
     - cron: "11,41 * * * *"

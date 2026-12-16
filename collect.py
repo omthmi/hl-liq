@@ -78,6 +78,10 @@ def load(name, default):
 def main():
     t0 = time.time(); now = int(t0)
     os.makedirs(DATA, exist_ok=True)
+    # 예약 실행 + Worker 깨우기가 겹치면 두 번째는 건너뜀 (20분 안에 만든 자료가 있으면)
+    last = load("latest.json", {}).get("as_of", 0)
+    if now - last < 1200 and not os.environ.get("HL_FORCE"):
+        print(f"건너뜀: {now - last}초 전에 만든 자료가 있어요"); return
     book = load("addrs.json", {})          # addr -> {"seen": ts, "pos": 0/1}
 
     # 1) 주소 모으기
